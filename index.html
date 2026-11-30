@@ -2,100 +2,669 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Professional Portfolio</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #f5f7fb;
-      color: #222;
-      line-height: 1.7;
-    }
-    header {
-      background: #14213d;
-      color: white;
-      padding: 65px 20px;
-      text-align: center;
-    }
-    header h1 { font-size: 38px; }
-    nav {
-      padding: 18px;
-      text-align: center;
-      background: white;
-    }
-    nav a {
-      margin: 12px;
-      color: #14213d;
-      text-decoration: none;
-    }
-    section {
-      max-width: 850px;
-      margin: 35px auto;
-      padding: 25px;
-      background: white;
-      border-radius: 12px;
-    }
-    h2 { color: #14213d; }
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #14213d;
-      color: white;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f4ef">
+<meta name="description" content="Miheret Berhanu — Software Engineer specializing in web development, software architecture, system design and project management.">
+<title>Miheret Berhanu | Software Engineer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #f6f4ef;
+  --white: #fffefa;
+  --dark: #171916;
+  --text: #333630;
+  --muted: #77786f;
+  --gold: #aa8950;
+  --line: #e5e1d8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1120px, 88%);
+  margin: auto;
+}
+
+nav {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  font-size: 13px;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  padding: 100px 0;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 8vw, 90px);
+  line-height: 1.08;
+  font-weight: 500;
+  margin: 25px 0;
+  max-width: 850px;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 25px;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  transition: .3s;
+}
+
+.primary {
+  background: var(--dark);
+  color: white;
+}
+
+.primary:hover {
+  background: var(--gold);
+  transform: translateY(-3px);
+}
+
+.secondary {
+  border: 1px solid var(--dark);
+}
+
+.secondary:hover {
+  background: var(--dark);
+  color: white;
+}
+
+.section {
+  padding: 100px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 500;
+  margin: 12px 0 45px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 70px;
+}
+
+.about-text {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.about-text p { margin-bottom: 18px; }
+
+.info-card {
+  background: var(--dark);
+  color: white;
+  padding: 40px;
+}
+
+.info-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.info-row {
+  padding: 13px 0;
+  border-bottom: 1px solid #45463f;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.info-row span:last-child {
+  color: #d5bc8d;
+  text-align: right;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  padding: 30px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  transition: .3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.skill-card .number {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.skill-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin: 15px 0;
+}
+
+.skill-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dark-section {
+  background: var(--dark);
+  color: white;
+}
+
+.dark-section .eyebrow { color: #d5bc8d; }
+.dark-section .section-heading { color: white; }
+
+.experience-card {
+  border-left: 1px solid var(--gold);
+  padding: 10px 0 10px 35px;
+  max-width: 800px;
+}
+
+.experience-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.experience-card .date {
+  color: #d5bc8d;
+  font-size: 12px;
+  margin: 8px 0 20px;
+}
+
+.experience-card p,
+.experience-card li {
+  color: #c3c4bd;
+  font-size: 14px;
+}
+
+.experience-card ul {
+  padding-left: 20px;
+  margin-top: 18px;
+}
+
+.experience-card li { margin: 9px 0; }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 35px;
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.project-type {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.project-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  margin: 17px 0;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.tech span {
+  background: #eeece5;
+  padding: 6px 11px;
+  font-size: 10px;
+}
+
+.education-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 35px;
+  max-width: 750px;
+}
+
+.education-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+}
+
+.education-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.award {
+  background: #eae3d5;
+  padding: 35px;
+  max-width: 750px;
+}
+
+.award h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+}
+
+.award p {
+  color: var(--text);
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.contact-box {
+  background: var(--dark);
+  color: white;
+  padding: 65px;
+  text-align: center;
+}
+
+.contact-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 6vw, 55px);
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.contact-box p {
+  color: #c3c4bd;
+  font-size: 14px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #d5bc8d;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.reveal {
+  animation: appear .8s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 750px) {
+  .nav-links { gap: 12px; font-size: 10px; }
+  .logo { font-size: 20px; }
+  .hero { min-height: 550px; }
+  .about-grid { grid-template-columns: 1fr; gap: 30px; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .project-grid { grid-template-columns: 1fr; }
+  .section { padding: 70px 0; }
+  .contact-box { padding: 40px 20px; }
+}
+
+@media(max-width: 430px) {
+  .nav-links { gap: 9px; font-size: 9px; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 51px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
 </head>
+
 <body>
 
-<header>
-  <h1>Your Name</h1>
-  <p>Software Engineering Graduate | Developer | Project Manager</p>
-  <p>Welcome to my professional portfolio.</p>
-</header>
-
+<div class="container">
 <nav>
-  <a href="#about">About</a>
-  <a href="#skills">Skills</a>
-  <a href="#projects">Projects</a>
-  <a href="#experience">Experience</a>
-  <a href="#contact">Contact</a>
+  <a href="#" class="logo">M<span>.</span>B</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
 </nav>
 
-<section id="about">
-  <h2>About Me</h2>
-  <p>
-    I am a Software Engineering graduate interested in
-    software development, UI/UX design, project management,
-    and software system design.
-  </p>
+<header class="hero">
+  <div class="reveal">
+    <div class="eyebrow">Software Engineer · Addis Ababa, Ethiopia</div>
+    <h1>Building ideas<br>into <span>digital</span><br>solutions.</h1>
+    <p>
+      I am Miheret Berhanu, a Software Engineering graduate
+      focused on web development, software architecture,
+      system design, and leading technology projects.
+      I transform business needs into thoughtful digital solutions.
+    </p>
+    <div class="actions">
+      <a href="#projects" class="btn primary">EXPLORE MY WORK ↗</a>
+      <a href="#contact" class="btn secondary">LET'S CONNECT</a>
+    </div>
+  </div>
+</header>
+</div>
+
+<section class="section" id="about">
+<div class="container">
+  <div class="eyebrow">01 / ABOUT ME</div>
+  <h2 class="section-heading">A little about my journey.</h2>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I am a Software Engineering graduate from Addis Ababa
+        Science and Technology University with a strong foundation
+        in software development, system architecture, and
+        user-centered digital solutions.
+      </p>
+      <p>
+        My experience combines technical development with
+        project coordination. I work across requirements analysis,
+        system modeling, software design, and collaboration
+        with development teams.
+      </p>
+      <p>
+        I am interested in creating reliable, scalable,
+        and user-friendly systems that solve meaningful problems.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>At a glance</h3>
+      <div class="info-row">
+        <span>Profession</span><span>Software Engineer</span>
+      </div>
+      <div class="info-row">
+        <span>Education</span><span>BSc Software Engineering</span>
+      </div>
+      <div class="info-row">
+        <span>University</span><span>AASTU</span>
+      </div>
+      <div class="info-row">
+        <span>Experience</span><span>Project Management</span>
+      </div>
+      <div class="info-row">
+        <span>Location</span><span>Addis Ababa, Ethiopia</span>
+      </div>
+    </div>
+  </div>
+</div>
 </section>
 
-<section id="skills">
-  <h2>My Skills</h2>
-  <p>Web Development | UI/UX Design | Figma |
-  Project Management | System Analysis | Software Design</p>
+<section class="section" id="expertise">
+<div class="container">
+  <div class="eyebrow">02 / EXPERTISE</div>
+  <h2 class="section-heading">What I bring to the table.</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="number">01 / DEVELOPMENT</div>
+      <h3>Web Development</h3>
+      <p>HTML, CSS, JavaScript, React, Node.js and PHP.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="number">02 / DESIGN</div>
+      <h3>UI Development</h3>
+      <p>Responsive design and user interface implementation.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="number">03 / ARCHITECTURE</div>
+      <h3>Software Design</h3>
+      <p>Software architecture, system design and requirements engineering.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="number">04 / ANALYSIS</div>
+      <h3>System Analysis</h3>
+      <p>Requirements analysis, system modeling and technical specifications.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="number">05 / DATABASES</div>
+      <h3>Data Management</h3>
+      <p>MySQL, PostgreSQL and database management.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="number">06 / LEADERSHIP</div>
+      <h3>Project Management</h3>
+      <p>Project coordination, team collaboration and delivery management.</p>
+    </div>
+  </div>
+</div>
 </section>
 
-<section id="projects">
-  <h2>My Projects</h2>
-  <p>Project 1: Add your project description here.</p>
-  <p>Project 2: Add your project description here.</p>
+<section class="section dark-section" id="experience">
+<div class="container">
+  <div class="eyebrow">03 / EXPERIENCE</div>
+  <h2 class="section-heading">Where I make an impact.</h2>
+
+  <div class="experience-card">
+    <h3>Project Manager</h3>
+    <p><strong>AbriTech Solutions</strong> · Addis Ababa, Ethiopia</p>
+    <div class="date">2024 — PRESENT</div>
+    <p>
+      Leading and coordinating software development projects
+      while contributing to system design and technical planning.
+    </p>
+    <ul>
+      <li>Lead and coordinate software development projects from planning to deployment.</li>
+      <li>Design software systems and architecture for scalable applications.</li>
+      <li>Conduct software requirements analysis and translate client needs into technical specifications.</li>
+      <li>Perform system analysis and modeling to support effective software design.</li>
+      <li>Collaborate with developers and stakeholders to ensure project success and timely delivery.</li>
+    </ul>
+  </div>
+</div>
 </section>
 
-<section id="experience">
-  <h2>Experience</h2>
-  <p>Project Manager - Add your experience and achievements.</p>
+<section class="section" id="projects">
+<div class="container">
+  <div class="eyebrow">04 / SELECTED WORK</div>
+  <h2 class="section-heading">Projects & solutions.</h2>
+
+  <div class="project-grid">
+
+    <article class="project-card">
+      <div class="project-type">01 / HUMAN RESOURCE MANAGEMENT</div>
+      <h3>Human Resource Management System</h3>
+      <p class="project-type">CLIENT: ETHIOPIAN STATISTICAL SERVICE</p>
+      <p>
+        Developed a web-based system to manage employee records
+        and HR operations. The system automated manual HR
+        processes and improved organizational efficiency.
+      </p>
+      <div class="tech">
+        <span>PHP</span><span>MySQL</span><span>Web Development</span>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div class="project-type">02 / EDUCATION TECHNOLOGY</div>
+      <h3>EthioMatric Web Application</h3>
+      <p class="project-type">TEAM PROJECT</p>
+      <p>
+        Developed a full-stack web application helping Ethiopian
+        students prepare for entrance examinations through
+        a digital learning platform.
+      </p>
+      <div class="tech">
+        <span>Node.js</span><span>React</span><span>PostgreSQL</span>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <div class="project-type">03 / SMART TECHNOLOGY</div>
+      <h3>Smart Desk System</h3>
+      <p class="project-type">PRODUCT DEVELOPMENT</p>
+      <p>
+        Designed a productivity-focused system integrating
+        hardware interaction with a web interface.
+      </p>
+      <div class="tech">
+        <span>React</span><span>Embedded Integration</span>
+      </div>
+    </article>
+
+  </div>
+</div>
 </section>
 
-<section id="contact">
-  <h2>Contact Me</h2>
-  <p>Email: your-email@example.com</p>
-  <p>GitHub: Add your GitHub profile link.</p>
+<section class="section">
+<div class="container">
+  <div class="eyebrow">05 / EDUCATION</div>
+  <h2 class="section-heading">Academic foundation.</h2>
+
+  <div class="education-card">
+    <div class="project-type">2021 — 2025</div>
+    <h3>Bachelor of Science in Software Engineering</h3>
+    <p>Addis Ababa Science and Technology University</p>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <div class="eyebrow">06 / RECOGNITION</div>
+  <h2 class="section-heading">Recognition & achievement.</h2>
+
+  <div class="award">
+    <div class="project-type">2025 · ABRITECH</div>
+    <h3>Innobez Program Winner</h3>
+    <p>
+      Recognition associated with the AbriTech Technology
+      STEM Education Platform project.
+    </p>
+  </div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="container">
+  <div class="contact-box">
+    <div class="eyebrow">07 / GET IN TOUCH</div>
+    <h2>Let's create<br>something meaningful.</h2>
+    <p>
+      Open to professional opportunities, collaborations,
+      and conversations about technology.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:miheretberhanu0@gmail.com">EMAIL ME ↗</a>
+      <a href="tel:0929344318">0929344318</a>
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+    </div>
+  </div>
+</div>
 </section>
 
 <footer>
-  <p>© 2026 My Portfolio</p>
+  © 2026 Miheret Berhanu. Designed with purpose.
 </footer>
 
 </body>
